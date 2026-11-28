@@ -31,4 +31,8 @@ Once a day, the Canary workflow (`.github/workflows/canary.yml`) checks the page
 
 ## Deploy
 
-Pushes to `master` build the site, copy `dist/` to `s3://andrewmacheret.com/projects/montyhall`, and clear the CloudFront cache through GitHub Actions (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable.
+Pushes to `master` build the site, copy `dist/` to `s3://andrewmacheret.com/projects/montyhall`, and clear the CloudFront cache through GitHub Actions (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting and the deploy workflow. My API only answers `https://andrewmacheret.com` and `http://localhost:5173`, so also run your own copy of [montyhall-server-lambda](https://github.com/andrewmacheret/montyhall-server-lambda#run-your-own-copy). Then change the default URL in `src/api.js`, or set `VITE_API_URL` on the deploy workflow's build step.
